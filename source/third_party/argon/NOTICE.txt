@@ -1,0 +1,28 @@
+Combat port provenance
+
+TriggerBot, AimAssist, AutoInventoryTotem, KeyPearl and native helper logic were
+ported from the user-supplied archive argon-b1.1-sources.jar. The supplied archive's
+fabric.mod.json declares LGPL-3.0; it identifies itself as ImmediatelyFast and
+lists RK_01 as author. Those are archive metadata, not independent verification
+of ownership or affiliation with the ImmediatelyFast project.
+
+Original source paths:
+net/raphimc/immediatelyfast/module/modules/combat/TriggerBot.java
+net/raphimc/immediatelyfast/module/modules/combat/AimAssist.java
+net/raphimc/immediatelyfast/module/modules/combat/AutoInventoryTotem.java
+net/raphimc/immediatelyfast/module/modules/misc/KeyPearl.java
+Related utilities: KeyUtils, WorldUtils, InventoryUtils, RotationUtils, MathUtils,
+TimerUtils, MouseSimulation, FakeInvScreen, and the friend filtering behavior.
+
+Native port files: src/combat.cpp, src/combat_logic.h, src/combat_settings.cpp.
+Changes: native registry/UI integration, JNI bridge, client-thread execution,
+explicit lifetime/owned-resource cleanup, per-client-tick scheduling, friend-list
+text settings, validated mode/range config values, and fixes described in README.
+The original source JAR and Minecraft binaries are not redistributed here.
+
+JNI headers are OpenJDK headers, with their original copyright notices and
+GPLv2 with Classpath exception preserved in third_party/jni.
+Fabric intermediary member names/signatures are generated from the user's
+installed intermediary-1.21.11.jar. No raw JVM object offsets are embedded.
+Other library notices remain in the bundled source folders.
+
